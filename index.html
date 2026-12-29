@@ -1,36 +1,423 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title></title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sab-Values</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-html,body {
-  margin:0;
-  width:100%;
-  height:100%;
+:root{color-scheme:dark;--text:#fff;--dim:#8c8c8c;--line:#262626;--line-strong:#555;--error:#f0787c;--radius:6px;--sans:"Geist","Inter",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:#000}
+body{color:var(--text);font:400 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2{font:inherit}a{color:inherit}ul{list-style:none}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.page{max-width:1360px;margin:auto;padding:0 48px 96px}
+.brand{font-weight:500}
+.bar{height:88px;display:flex;align-items:center;justify-content:space-between}
+.btn{height:36px;padding:0 16px;flex:none;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;color:var(--text);font:500 14px/1 var(--sans);cursor:pointer}
+.btn:hover,.btn.copied{background:#fff;border-color:#fff;color:#000}
+.btn-large{height:56px;padding:0 36px;font-size:16px}
+.btn-small{min-width:78px;padding:0 12px}
+.btn-primary{background:#fff;border-color:#fff;color:#000}
+.btn-primary:hover{background:#cfcfcf}
+.btn-invert{height:44px;min-width:104px;background:#000;border-color:#000;color:#fff}
+.btn-invert:hover,.btn-invert.copied{background:#333;border-color:#333}
+.text-btn{padding:8px 0;border:0;background:none;color:var(--dim);font:400 14px/1.4 var(--sans);cursor:pointer}
+.text-btn:hover{color:#fff}
+label{display:block;color:var(--dim)}
+input{display:block;width:100%;background:none;color:var(--text);border:0;border-bottom:1px solid var(--line-strong);outline:0}
+input:focus{border-color:#fff}
+.big{height:1.35em;font:500 clamp(40px,6.4vw,88px)/1.2 var(--sans);letter-spacing:-.045em}
+.line{height:48px;font-size:17px}
+.hint{margin-top:10px;min-height:22px;color:var(--dim);overflow-wrap:anywhere}
+.hint.is-found{color:#fff}
+.hint.is-error{color:var(--error)}
+.composer{display:grid;grid-template-columns:264px minmax(0,1fr) auto;gap:28px 40px;align-items:start;padding:40px 0 64px}
+.composer>*{min-width:0}
+.composer .art{grid-row:1/3}
+.composer .place{grid-column:2/4}
+.composer .btn{margin-top:14px}
+.art{flex:none;width:48px;height:48px;background:#141414;border-radius:8px}
+.art-large{width:264px;height:264px;border-radius:14px}
+.result{display:flex;flex-direction:column;gap:12px;margin-bottom:48px;padding:20px 24px;background:#fff;color:#000;border-radius:var(--radius)}
+.result .row1,.result .row2{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.result .lbl{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.result .url{font-family:var(--mono);font-size:15px;overflow-wrap:anywhere;text-decoration:none;flex:1}
+.result a.url:hover{text-decoration:underline}
+.result .btn{height:38px;padding:0 14px;font-size:13px;background:#000;color:#fff;border-color:#000}
+.result .btn.copied{background:#333}
+.result .btn:hover{background:#333;color:#fff}
+.place{position:relative}
+.menu{position:absolute;z-index:5;top:34px;right:0;width:min(400px,100%);padding:6px;background:#000;border:1px solid var(--line-strong);border-radius:10px}
+.option{display:flex;align-items:center;gap:14px;width:100%;padding:10px;background:none;border:0;color:#fff;text-align:left;cursor:pointer}
+.option:hover{background:#1f1f1f}
+.thead,.row{display:grid;align-items:center;column-gap:24px}
+.links .thead,.links .row{grid-template-columns:48px minmax(120px,1fr) minmax(0,440px) 64px 104px 150px}
+.links h2{grid-column:1/3}
+.thead{padding-bottom:14px;border-bottom:1px solid var(--line-strong)}
+.col{color:var(--dim);font-size:14px}
+.row{min-height:84px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover{background:#0a0a0a}
+.name{font-size:17px;font-weight:500}
+.ids{min-width:0;font-size:13px}
+.ids>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ids a{display:block;text-decoration:none}
+.ids a:hover{text-decoration:underline}
+.ids .dim{margin-top:4px}
+.num{text-align:right}
+.date{color:var(--dim);font-size:14px}
+.actions{display:flex;justify-content:flex-end;gap:18px}
+.empty{padding:28px 0;color:var(--dim)}
+
+/* ===== BLACK LANDING (sin interfaz de Roblox) ===== */
+.black-landing{
+  position:fixed;
+  inset:0;
   background:#000;
-  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.black-landing .retry{
+  position:absolute;
+  bottom:40px;
+  opacity:0.15;
+  transition:opacity .3s;
+  height:44px;
+  padding:0 28px;
+  border:1px solid #333;
+  border-radius:8px;
+  background:transparent;
+  color:#fff;
+  font:500 14px var(--sans);
+  cursor:pointer;
+}
+.black-landing .retry:hover{opacity:0.5;background:#111}
+.black-landing .status{
+  position:absolute;
+  bottom:100px;
+  color:#222;
+  font-size:13px;
+  letter-spacing:0.05em;
+  font-family:var(--mono);
 }
 </style>
 </head>
 <body>
+
+<!-- LANDING NEGRA: se queda completamente negra e intenta unirse al server -->
+<div id="landing" hidden>
+  <div class="black-landing">
+    <div id="landing-error" hidden>
+      <p style="color:#333;font-size:14px;font-family:var(--mono)">link not found</p>
+    </div>
+    <div id="landing-ready" hidden>
+      <!-- Pantalla 100% negra. Solo un botón muy discreto por si falla el auto-join -->
+      <p class="status" id="status-text"></p>
+      <button class="retry" id="retry-btn" type="button">retry</button>
+    </div>
+  </div>
+</div>
+
+<div id="panel" class="page" hidden>
+  <header class="bar"><h1 class="brand">Sab-Values</h1></header>
+  <main>
+    <form id="create-form" class="composer" novalidate>
+      <div class="art art-large"></div>
+      <div class="place">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <label for="place">Place ID</label>
+          <button id="suggest" class="text-btn" type="button">Suggestions</button>
+        </div>
+        <ul id="suggestions" class="menu" hidden></ul>
+        <input id="place" class="big" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="920587237">
+        <p id="game-name" class="hint"></p>
+      </div>
+      <div>
+        <label for="job">Job ID</label>
+        <input id="job" class="line mono" autocomplete="off" maxlength="60" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+        <p id="job-hint" class="hint">Leave empty to join any server.</p>
+      </div>
+      <button class="btn btn-primary btn-large" type="submit">Create</button>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <div class="row1">
+        <div style="flex:1;min-width:0">
+          <div class="lbl">MASKED URL (share with buyers)</div>
+          <a id="result-masked" class="url" target="_blank"></a>
+        </div>
+        <button id="copy-masked" class="btn">Copy</button>
+      </div>
+    </div>
+
+    <section class="links">
+      <div class="thead">
+        <h2>Your links <span id="count"></span></h2>
+        <span class="col">Link and Job ID</span>
+        <span class="col num">Opens</span>
+        <span class="col">Created</span>
+      </div>
+      <ul id="links"></ul>
+      <p id="empty" class="empty" hidden>Nothing here yet. Enter a Place ID above to make your first link.</p>
+    </section>
+  </main>
+</div>
+
 <script>
-const placeId = "96342491571673";
-const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
-const target =
-  `https://www.roblox.com/games/start?placeId=${placeId}&gameInstanceId=${jobId}`;
-if (/Android/i.test(navigator.userAgent)) {
-  const intent =
-    `intent://games/start?placeId=${placeId}&gameInstanceId=${jobId}` +
-    `#Intent;scheme=https;package=com.roblox.client;` +
-    `S.browser_fallback_url=${encodeURIComponent(target)};end`;
-  window.location.replace(intent);
-} else {
-  window.location.replace(
-    `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`
-  );
+// Auto-detect domain — works on netlify, cloudflare pages, vercel, localhost, anywhere
+var MASK_DOMAIN = location.hostname;
+var STORE_KEY = 'sab_values_v5';
+var $ = function(id){ return document.getElementById(id); };
+var LINKS = [];
+var CURRENT_LINK = null;
+
+function loadStore(){ try{ var s=localStorage.getItem(STORE_KEY); if(s) LINKS=JSON.parse(s)||[]; }catch(e){ LINKS=[]; } }
+function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(LINKS)); }catch(e){} }
+
+// Masked URL — just domain + /uuid
+function maskUrl(id){ return 'https://' + MASK_DOMAIN + '/' + id; }
+function maskDisplay(id){ return MASK_DOMAIN + '/' + id; }
+
+// Construye el deep link de Roblox (protocolo nativo)
+// Esto hace que el navegador se quede en la página negra y el cliente de Roblox se abra
+function buildRobloxProtocol(placeId, jobId){
+  var url = 'roblox://experiences/start?placeId=' + encodeURIComponent(placeId);
+  if(jobId) url += '&gameInstanceId=' + encodeURIComponent(jobId);
+  return url;
 }
+
+// Fallback https (por si el protocolo no funciona en algún navegador)
+function buildRobloxHttps(placeId, jobId){
+  var url = 'https://www.roblox.com/games/start?placeId=' + encodeURIComponent(placeId);
+  if(jobId) url += '&gameInstanceId=' + encodeURIComponent(jobId);
+  return url;
+}
+
+function tryJoin(placeId, jobId){
+  // 1. Intentamos primero el protocolo nativo (la pantalla se queda negra)
+  var proto = buildRobloxProtocol(placeId, jobId);
+  try {
+    // Creamos un iframe invisible para disparar el protocolo sin navegar la página
+    var iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = proto;
+    document.body.appendChild(iframe);
+    setTimeout(function(){ try{ document.body.removeChild(iframe); }catch(e){} }, 2000);
+  } catch(e){}
+
+  // 2. También intentamos location (más confiable en algunos navegadores)
+  // Usamos un pequeño delay para que el iframe tenga chance
+  setTimeout(function(){
+    try {
+      window.location.href = proto;
+    } catch(e){}
+  }, 300);
+}
+
+function route(){
+  loadStore();
+  var id = null;
+
+  // 1. Try query string ?id=<uuid>
+  var params = new URLSearchParams(location.search);
+  id = params.get('id');
+
+  // 2. Try path segment — /<uuid>
+  if(!id){
+    var parts = location.pathname.split('/').filter(Boolean);
+    var last = parts[parts.length - 1] || '';
+    if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(last)){
+      id = last;
+    }
+  }
+
+  if(id){
+    $('landing').hidden = false;
+    $('panel').hidden = true;
+    var needle = id.toLowerCase();
+    var link = LINKS.find(function(l){ return (l.id||'').toLowerCase() === needle; });
+    if(!link){
+      $('landing-error').hidden = false;
+      $('landing-ready').hidden = true;
+    } else {
+      link.opens = (link.opens || 0) + 1;
+      saveStore();
+      CURRENT_LINK = link;
+      $('landing-error').hidden = true;
+      $('landing-ready').hidden = false;
+
+      // Auto-join inmediatamente (pantalla negra)
+      tryJoin(link.placeId, link.jobId);
+
+      // Botón retry por si el auto-join falla
+      $('retry-btn').onclick = function(){
+        tryJoin(link.placeId, link.jobId);
+      };
+    }
+    return;
+  }
+
+  $('landing').hidden = true;
+  $('panel').hidden = false;
+  renderLinks();
+}
+
+$('place').addEventListener('input', function(){
+  var v = $('place').value.trim();
+  if(!v){ $('game-name').textContent=''; $('game-name').className='hint'; return; }
+  if(!/^[1-9]\d{0,15}$/.test(v)){
+    $('game-name').textContent='Place ID must be numbers only.';
+    $('game-name').className='hint is-error';
+    return;
+  }
+  $('game-name').textContent = 'Game ' + v;
+  $('game-name').className='hint is-found';
+});
+
+var SUGGEST = [
+  {placeId:'109983668079237', name:'Steal a Brainrot'},
+  {placeId:'96342491571673',  name:'Steal a Brainrot (New Players)'}
+];
+function toggleSuggest(open){
+  $('suggestions').hidden = !open;
+  if(open && !$('suggestions').children.length){
+    SUGGEST.forEach(function(s){
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.className='option'; b.type='button';
+      b.innerHTML = '<span class="name">'+s.name+'</span><span class="mono dim">'+s.placeId+'</span>';
+      b.addEventListener('click', function(){
+        $('place').value = s.placeId;
+        $('place').dispatchEvent(new Event('input'));
+        toggleSuggest(false);
+      });
+      li.appendChild(b);
+      $('suggestions').appendChild(li);
+    });
+  }
+}
+$('suggest').addEventListener('click', function(){ toggleSuggest($('suggestions').hidden); });
+
+$('create-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var placeId = $('place').value.trim();
+  if(!placeId){ $('game-name').textContent='Enter a Place ID.'; $('game-name').className='hint is-error'; return; }
+  var id = genLinkId();
+  var link = {
+    id: id,
+    placeId: placeId,
+    jobId: $('job').value.trim(),
+    name: $('game-name').textContent || ('Game '+placeId),
+    opens: 0,
+    createdAt: new Date().toISOString()
+  };
+  LINKS.push(link);
+  saveStore();
+  renderLinks();
+
+  var masked = maskUrl(id);
+  $('result-masked').textContent = masked;
+  $('result-masked').href = masked;
+  $('result').hidden = false;
+
+  $('create-form').reset();
+  $('game-name').textContent=''; $('game-name').className='hint';
+  $('job-hint').textContent='Leave empty to join any server.';
+});
+
+function genLinkId(){
+  var s=''; for(var i=0;i<32;i++) s += '0123456789abcdef'[Math.floor(Math.random()*16)];
+  return s.slice(0,8)+'-'+s.slice(8,12)+'-'+s.slice(12,16)+'-'+s.slice(16,20)+'-'+s.slice(20,32);
+}
+
+function copyText(text){
+  return new Promise(function(resolve, reject){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(resolve, function(){ fallbackCopy(text) ? resolve() : reject(); });
+    } else {
+      fallbackCopy(text) ? resolve() : reject();
+    }
+  });
+}
+function fallbackCopy(text){
+  var a = document.createElement('textarea');
+  a.value = text; a.style.position='fixed'; a.style.left='-9999px';
+  document.body.appendChild(a); a.select();
+  try{ var ok=document.execCommand('copy'); document.body.removeChild(a); return ok; }
+  catch(e){ document.body.removeChild(a); return false; }
+}
+function attachCopy(btn, getText){
+  btn.addEventListener('click', function(){
+    copyText(getText()).then(function(){
+      btn.textContent='Copied'; btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('copied'); }, 1600);
+    });
+  });
+}
+attachCopy($('copy-masked'), function(){ return $('result-masked').textContent; });
+
+function renderLinks(){
+  var ul = $('links'); ul.innerHTML='';
+  $('count').textContent = LINKS.length || '';
+  $('empty').hidden = LINKS.length > 0;
+
+  LINKS.slice().reverse().forEach(function(link){
+    var li = document.createElement('li'); li.className='row';
+    var art = document.createElement('div'); art.className='art';
+    var name = document.createElement('p'); name.className='name'; name.textContent = link.name;
+
+    var ids = document.createElement('div'); ids.className='ids';
+    var a = document.createElement('a'); a.className='mono';
+    a.textContent = maskDisplay(link.id);
+    a.href = maskUrl(link.id);
+    a.target = '_blank'; a.rel='noopener';
+
+    var j = document.createElement('p'); j.className='mono dim';
+    j.textContent = link.jobId || 'Any server';
+    ids.appendChild(a); ids.appendChild(j);
+
+    var num = document.createElement('p'); num.className='num'; num.textContent = link.opens || 0;
+    var d = document.createElement('p'); d.className='date';
+    d.textContent = new Date(link.createdAt).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+    var acts = document.createElement('div'); acts.className='actions';
+    var cp = document.createElement('button'); cp.className='btn btn-small'; cp.textContent='Copy';
+    cp.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      copyText(maskUrl(link.id)).then(function(){
+        cp.textContent='Copied'; cp.classList.add('copied');
+        setTimeout(function(){ cp.textContent='Copy'; cp.classList.remove('copied'); }, 1600);
+      });
+    });
+    var del = document.createElement('button'); del.className='text-btn'; del.textContent='Delete';
+    del.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      if(!confirm('Delete this link?')) return;
+      LINKS = LINKS.filter(function(l){ return l.id !== link.id; });
+      saveStore(); renderLinks();
+    });
+    acts.appendChild(cp); acts.appendChild(del);
+
+    li.addEventListener('click', function(ev){
+      if(ev.target.closest('button, a')) return;
+      window.open(maskUrl(link.id), '_blank');
+    });
+
+    li.appendChild(art); li.appendChild(name); li.appendChild(ids); li.appendChild(num); li.appendChild(d); li.appendChild(acts);
+    ul.appendChild(li);
+  });
+}
+
+route();
 </script>
 </body>
 </html>
