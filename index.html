@@ -38,27 +38,19 @@ const placeId = "96342491571673";
 
 const jobId = "69de7a7a-f709-418f-8703-3235afee068c";
 
-const deepLink =
+const url =
 
-  `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
+  `https://www.roblox.com/games/start?placeId=${placeId}&gameInstanceId=${jobId}`;
 
-const isAndroid = /Android/i.test(navigator.userAgent);
+const link = document.createElement("a");
 
-if (isAndroid) {
+link.href = url;
 
-  const intent =
+link.style.display = "none";
 
-    `intent://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}` +
+document.body.appendChild(link);
 
-    `#Intent;scheme=roblox;package=com.roblox.client;end`;
-
-  window.location.href = intent;
-
-} else {
-
-  window.location.href = deepLink;
-
-}
+setTimeout(() => link.click(), 500);
 
 </script>
 
